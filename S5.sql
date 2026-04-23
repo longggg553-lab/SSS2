@@ -1,0 +1,5 @@
+ALTER TABLE USERS ADD Phone_new VARCHAR(15);
+UPDATE USERS 
+SET Phone_new = CAST(Phone AS VARCHAR(15));
+ALTER TABLE USERS DROP COLUMN Phone;
+EXEC sp_rename 'USERS.Phone_new', 'Phone', 'COLUMN';
